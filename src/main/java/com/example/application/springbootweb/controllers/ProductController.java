@@ -19,19 +19,19 @@ public class ProductController {
         this.productService = productService;
     }
 
-    @RequestMapping("product/new")
+    @RequestMapping("/product/new")
     public String newProduct(Model model) {
         model.addAttribute("product", new Product());
         return "productform";
     }
 
-    @RequestMapping(value = "product", method = RequestMethod.POST)
+    @RequestMapping(value = "/product", method = RequestMethod.POST)
     public String saveProduct(Product product) {
         productService.saveProduct(product);
         return "redirect:/product/show/" + product.getId();
     }
 
-    @RequestMapping("product/show/{id}")
+    @RequestMapping("/product/show/{id}")
     public String showProduct(@PathVariable Integer id, Model model) {
         model.addAttribute("product", productService.getProductById(id));
         return "productshow";
