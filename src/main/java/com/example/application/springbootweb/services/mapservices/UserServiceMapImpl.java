@@ -1,7 +1,7 @@
 package com.example.application.springbootweb.services.mapservices;
 
 import com.example.application.springbootweb.domain.DomainObject;
-import com.example.application.springbootweb.domain.User;
+import com.example.application.springbootweb.domain.WebUser;
 import com.example.application.springbootweb.services.UserService;
 import com.example.application.springbootweb.services.security.EncryptionService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,17 +29,17 @@ public class UserServiceMapImpl extends AbstractMapService implements UserServic
     }
 
     @Override
-    public User getById(Integer id) {
-        return (User) super.getById(id);
+    public WebUser getById(Integer id) {
+        return (WebUser) super.getById(id);
     }
 
     @Override
-    public User saveOrUpdate(User domainObject) {
+    public WebUser saveOrUpdate(WebUser domainObject) {
         if (domainObject.getPassword() != null) {
             domainObject.setEncrytpedPassword(encryptionService.encryptString(domainObject.getPassword()));
         }
 
-        return  (User) super.saveOrUpdate(domainObject);
+        return  (WebUser) super.saveOrUpdate(domainObject);
     }
 
     @Override
@@ -48,17 +48,17 @@ public class UserServiceMapImpl extends AbstractMapService implements UserServic
     }
 
     @Override
-    public User findByUsername(String userName) {
+    public WebUser findByUsername(String userName) {
         Optional returnUser = domainMap.values().stream().filter(new Predicate<DomainObject>() {
             @Override
             public boolean test(DomainObject domainObject) {
-                User user = (User) domainObject;
+                WebUser user = (WebUser) domainObject;
 
                 return user.getUsername().equalsIgnoreCase(userName);
             }
         }).findFirst();
 
-        return (User) returnUser.get();
+        return (WebUser) returnUser.get();
     }
 }
 

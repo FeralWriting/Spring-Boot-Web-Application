@@ -1,8 +1,8 @@
 package com.example.application.springbootweb.services;
 
-import com.example.application.springbootweb.domain.User;
+import com.example.application.springbootweb.domain.WebUser;
 
-public interface UserService extends CRUDService<User> {
+public interface UserService extends CRUDService<WebUser> {
 
-    User findByUsername(String username);
+    WebUser findByUsername(String username);
 }

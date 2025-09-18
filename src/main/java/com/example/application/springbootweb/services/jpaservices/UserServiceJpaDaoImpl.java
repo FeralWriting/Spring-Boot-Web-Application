@@ -1,6 +1,6 @@
 package com.example.application.springbootweb.services.jpaservices;
 
-import com.example.application.springbootweb.domain.User;
+import com.example.application.springbootweb.domain.WebUser;
 import com.example.application.springbootweb.services.UserService;
 import com.example.application.springbootweb.services.security.EncryptionService;
 import jakarta.persistence.EntityManager;
@@ -25,18 +25,18 @@ public class UserServiceJpaDaoImpl extends AbstractJpaDaoService implements User
     public List<?> listAll() {
         EntityManager em = emf.createEntityManager();
 
-        return em.createQuery("from \"User\"", User.class).getResultList();
+        return em.createQuery("from \"WebUser\"", WebUser.class).getResultList();
     }
 
     @Override
-    public User getById(Integer id) {
+    public WebUser getById(Integer id) {
         EntityManager em = emf.createEntityManager();
 
-        return em.find(User.class, id);
+        return em.find(WebUser.class, id);
     }
 
     @Override
-    public User saveOrUpdate(User domainObject) {
+    public WebUser saveOrUpdate(WebUser domainObject) {
         EntityManager em = emf.createEntityManager();
 
         em.getTransaction().begin();
@@ -45,7 +45,7 @@ public class UserServiceJpaDaoImpl extends AbstractJpaDaoService implements User
             domainObject.setEncrytpedPassword(encryptionService.encryptString(domainObject.getPassword()));
         }
 
-        User savedUser = em.merge(domainObject);
+        WebUser savedUser = em.merge(domainObject);
         em.getTransaction().commit();
 
         return savedUser;
@@ -56,15 +56,15 @@ public class UserServiceJpaDaoImpl extends AbstractJpaDaoService implements User
         EntityManager em = emf.createEntityManager();
 
         em.getTransaction().begin();
-        em.remove(em.find(User.class, id));
+        em.remove(em.find(WebUser.class, id));
         em.getTransaction().commit();
     }
 
     @Override
-    public User findByUsername(String username) {
+    public WebUser findByUsername(String username) {
         EntityManager em = emf.createEntityManager();
 
-        return em.createQuery("from \"User\" where username = :username", User.class).setParameter("username", username).getSingleResult();
+        return em.createQuery("from \"WebUser\" where username = :username", WebUser.class).setParameter("username", username).getSingleResult();
     }
 }
 

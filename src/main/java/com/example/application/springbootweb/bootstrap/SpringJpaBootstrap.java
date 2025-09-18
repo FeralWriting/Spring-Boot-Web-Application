@@ -2,7 +2,7 @@ package com.example.application.springbootweb.bootstrap;
 
 import com.example.application.springbootweb.domain.Product;
 import com.example.application.springbootweb.domain.Role;
-import com.example.application.springbootweb.domain.User;
+import com.example.application.springbootweb.domain.WebUser;
 import com.example.application.springbootweb.repositories.ProductRepository;
 import com.example.application.springbootweb.services.RoleService;
 import com.example.application.springbootweb.services.UserService;
@@ -71,12 +71,12 @@ public class SpringJpaBootstrap implements ApplicationListener<ContextRefreshedE
     }
 
     private void loadUsers() {
-        User user1 = new User();
+        WebUser user1 = new WebUser();
         user1.setUsername("user");
         user1.setPassword("user");
         userService.saveOrUpdate(user1);
 
-        User user2 = new User();
+        WebUser user2 = new WebUser();
         user2.setUsername("admin");
         user2.setPassword("admin");
         userService.saveOrUpdate(user2);
@@ -96,7 +96,7 @@ public class SpringJpaBootstrap implements ApplicationListener<ContextRefreshedE
 
     private void assignUsersToUserRole() {
         List<Role> roles = (List<Role>) roleService.listAll();
-        List<User> users = (List<User>) userService.listAll();
+        List<WebUser> users = (List<WebUser>) userService.listAll();
 
         roles.forEach(role -> {
             if (role.getRole().equalsIgnoreCase("USER")) {
@@ -112,7 +112,7 @@ public class SpringJpaBootstrap implements ApplicationListener<ContextRefreshedE
 
     private void assignUsersToAdminRole() {
         List<Role> roles = (List<Role>) roleService.listAll();
-        List<User> users = (List<User>) userService.listAll();
+        List<WebUser> users = (List<WebUser>) userService.listAll();
 
         roles.forEach(role -> {
             if (role.getRole().equalsIgnoreCase("ADMIN")) {

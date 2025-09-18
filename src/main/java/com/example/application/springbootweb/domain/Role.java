@@ -10,11 +10,8 @@ public class Role extends AbstractDomainClass {
 
     private String role;
 
-    @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable
-    //Defaults to @JoinTable(name = "USER_ROLE", joinColumns = @JoinColumn(name = "user_id"),
-    //inverseJoinColumns = @joinColumn(name = "role_id"))
-    private List<User> users = new ArrayList<>();
+    @ManyToMany(mappedBy = "roles")
+    private List<WebUser> users = new ArrayList<>();
 
     public String getRole() {
         return role;
@@ -24,15 +21,15 @@ public class Role extends AbstractDomainClass {
         this.role = role;
     }
 
-    public List<User> getUsers() {
+    public List<WebUser> getUsers() {
         return users;
     }
 
-    public void setUsers(List<User> users) {
+    public void setUsers(List<WebUser> users) {
         this.users = users;
     }
 
-    public void addUser(User user) {
+    public void addUser(WebUser user) {
         if (!this.users.contains(user)) {
             this.users.add(user);
         }
@@ -42,7 +39,7 @@ public class Role extends AbstractDomainClass {
         }
     }
 
-    public void removeUser(User user) {
+    public void removeUser(WebUser user) {
         this.users.remove(user);
         user.getRoles().remove(this);
     }

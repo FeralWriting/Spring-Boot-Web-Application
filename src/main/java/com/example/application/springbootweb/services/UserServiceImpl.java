@@ -1,6 +1,6 @@
 package com.example.application.springbootweb.services;
 
-import com.example.application.springbootweb.domain.User;
+import com.example.application.springbootweb.domain.WebUser;
 import com.example.application.springbootweb.repositories.UserRepository;
 import com.example.application.springbootweb.services.security.EncryptionService;
 import jakarta.transaction.Transactional;
@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-@Profile("springdatajpa")
+//@Profile("springdatajpa")
 public class UserServiceImpl implements UserService {
 
     private UserRepository userRepository;
@@ -31,18 +31,18 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<?> listAll() {
-        List<User> users = new ArrayList<>();
+        List<WebUser> users = new ArrayList<>();
         userRepository.findAll().forEach(users::add);
         return users;
     }
 
     @Override
-    public User getById(Integer id) {
+    public WebUser getById(Integer id) {
         return userRepository.findById(id).get();
     }
 
     @Override
-    public User saveOrUpdate(User domainObject) {
+    public WebUser saveOrUpdate(WebUser domainObject) {
         if (domainObject.getPassword() != null) {
             domainObject.setEncrytpedPassword(encryptionService.encryptString(domainObject.getPassword()));
         }
@@ -57,7 +57,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User findByUsername(String username) {
+    public WebUser findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
 }

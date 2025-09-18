@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class User extends AbstractDomainClass {
+public class WebUser extends AbstractDomainClass {
 
     private String username;
 
@@ -17,7 +17,7 @@ public class User extends AbstractDomainClass {
     private Boolean enabled = true;
 
     @ManyToMany(fetch = FetchType.EAGER)
-    @JoinTable
+    @JoinTable(name = "webuser_role", joinColumns = {@JoinColumn(name = "webuser_id", referencedColumnName = "id")}, inverseJoinColumns = {@JoinColumn(name = "role_id", referencedColumnName = "id")})
     //Defaults to @JoinTable(name = "USER_ROLE", joinColumns = @JoinColumn(name = "user_id"),
     //inverseJoinColumns = @joinColumn(name = "role_id"))
     private List<Role> roles = new ArrayList<>();
@@ -68,9 +68,9 @@ public class User extends AbstractDomainClass {
             this.roles.add(role);
         }
 
-        if (!role.getUsers().contains(this)) {
-            role.getUsers().add(this);
-        }
+//        if (!role.getUsers().contains(this)) {
+//            role.getUsers().add(this);
+//        }
     }
 
     public void removeRole(Role role){

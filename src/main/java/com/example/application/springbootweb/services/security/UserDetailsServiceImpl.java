@@ -1,6 +1,6 @@
 package com.example.application.springbootweb.services.security;
 
-import com.example.application.springbootweb.domain.User;
+import com.example.application.springbootweb.domain.WebUser;
 import com.example.application.springbootweb.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 public class UserDetailsServiceImpl  implements UserDetailsService {
 
     private UserService userService;
-    private Converter<User, UserDetails> userUserDetailsConverter;
+    private Converter<WebUser, UserDetails> userUserDetailsConverter;
 
     @Autowired
     public void setUserService(UserService userService) {
@@ -23,7 +23,7 @@ public class UserDetailsServiceImpl  implements UserDetailsService {
 
     @Autowired
     @Qualifier(value = "userToUserDetails")
-    public void setUserUserDetailsConverter(Converter<User, UserDetails> userUserDetailsConverter) {
+    public void setUserUserDetailsConverter(Converter<WebUser, UserDetails> userUserDetailsConverter) {
         this.userUserDetailsConverter = userUserDetailsConverter;
     }
 

@@ -1,6 +1,6 @@
 package com.example.application.springbootweb.converters;
 
-import com.example.application.springbootweb.domain.User;
+import com.example.application.springbootweb.domain.WebUser;
 import com.example.application.springbootweb.services.security.UserDetailsImpl;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -11,10 +11,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 @Component
-public class UserToUserDetails implements Converter<User, UserDetails> {
+public class UserToUserDetails implements Converter<WebUser, UserDetails> {
 
     @Override
-    public UserDetails convert(User user) {
+    public UserDetails convert(WebUser user) {
         UserDetailsImpl userDetails = new UserDetailsImpl();
 
         if (user != null) {
