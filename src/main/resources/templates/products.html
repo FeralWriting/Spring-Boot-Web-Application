@@ -12,17 +12,9 @@
     <!--/*/ <th:block th:include="/fragments/header :: header"></th:block> /*/-->
 
     <div th:if="${not #lists.isEmpty(products)}">
-        <form th:action="@{/logout}" method="post">
-            <div class="col-sm-10">
-                <h2>Product Listing</h2>
-            </div>
-
-            <div class="col-sm-2" style="padding-top: 30px;">
-                <span sec:authorize="isAuthenticated()">
-                    <input type="submit" value="Sign Out"/>
-                </span>
-            </div>
-        </form>
+        <div class="col-sm-12">
+            <h2>Product Listing</h2>
+        </div>
 
         <table class="table table-striped">
             <tr>

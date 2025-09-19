@@ -1,8 +1,37 @@
-input[type=submit] {
+input[type="submit"] {
     background: none !important;
     border: none;
-    padding: 0 !important;
-    color: blue;
-    text-decoration: underline;
     cursor: pointer;
+    font-family: sans-serif;
+    position: relative;
+    display: block;
+    padding: 10px 15px;
+    color: #777;
+    -webkit-appearance: none !important;
+    float: left;
+    margin: 5px 0px;
+}
+
+input[type="submit"]:hover,
+input[type="submit"]:focus {
+    color: #555;
+}
+
+h2 {
+    margin-bottom: 5px;
+}
+
+.butt a {
+    padding: 8px !important;
+    margin-top: 2px;
+    border: 1px solid #ccc !important;
+    border-radius: 5px;
+    color: #333 !important;
+    background-color: #fff;
+}
+
+.butt a:hover {
+    background-color: #e6e6e6;
+    border-color: #adadad;
+    text-decoration: none;
 }
